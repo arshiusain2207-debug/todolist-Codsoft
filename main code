@@ -1,0 +1,100 @@
+class TodoApp:
+    def __init__(self):
+        self.tasks = []
+    
+    def display_tasks(self):
+        if not self.tasks:
+            print("\nYour to-do list is empty!\n")
+            return
+        
+        print("\nYour To-Do List:")
+        for index, task in enumerate(self.tasks, 1):
+            status = "✔️ Completed" if task['completed'] else "❌ Pending"
+            print(f"{index}. {task['task']} - {status}")
+        print()
+    
+    def add_task(self):
+        task_name = input("\nEnter the task description: ")
+        self.tasks.append({"task": task_name, "completed": False})
+        print(f"\nTask '{task_name}' added successfully!\n")
+    
+    def update_task(self):
+        self.display_tasks()
+        
+        try:
+            task_index = int(input("\nEnter the task number to update: ")) - 1
+            if task_index < 0 or task_index >= len(self.tasks):
+                print("\nInvalid task number.")
+                return
+            
+            new_description = input(f"Enter new description for task '{self.tasks[task_index]['task']}': ")
+            self.tasks[task_index]['task'] = new_description
+            print(f"\nTask updated to: {new_description}\n")
+        
+        except ValueError:
+            print("\nPlease enter a valid task number.\n")
+    
+    def delete_task(self):
+        self.display_tasks()
+        
+        try:
+            task_index = int(input("\nEnter the task number to delete: ")) - 1
+            if task_index < 0 or task_index >= len(self.tasks):
+                print("\nInvalid task number.")
+                return
+            
+            deleted_task = self.tasks.pop(task_index)
+            print(f"\nTask '{deleted_task['task']}' deleted successfully!\n")
+        
+        except ValueError:
+            print("\nPlease enter a valid task number.\n")
+    
+    def mark_completed(self):
+        self.display_tasks()
+        
+        try:
+            task_index = int(input("\nEnter the task number to mark as completed: ")) - 1
+            if task_index < 0 or task_index >= len(self.tasks):
+                print("\nInvalid task number.")
+                return
+            
+            self.tasks[task_index]['completed'] = True
+            print(f"\nTask '{self.tasks[task_index]['task']}' marked as completed!\n")
+        
+        except ValueError:
+            print("\nPlease enter a valid task number.\n")
+    
+    def menu(self):
+        menu_options = {
+            '1': self.display_tasks,
+            '2': self.add_task,
+            '3': self.update_task,
+            '4': self.delete_task,
+            '5': self.mark_completed,
+            '6': self.exit_app
+        }
+        
+        while True:
+            print("------ To-Do List Menu ------")
+            print("1. View To-Do List")
+            print("2. Add a Task")
+            print("3. Update a Task")
+            print("4. Delete a Task")
+            print("5. Mark a Task as Completed")
+            print("6. Exit")
+            
+            choice = input("\nChoose an option (1-6): ")
+            action = menu_options.get(choice)
+            
+            if action:
+                action()
+            else:
+                print("\nInvalid choice, please try again.\n")
+    
+    def exit_app(self):
+        print("\nExiting the To-Do List App. Goodbye!")
+        exit()
+
+if __name__ == "__main__":
+    todo_app = TodoApp()
+    todo_app.menu()
